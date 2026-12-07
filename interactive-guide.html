@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Rainbow Besties Corner — Interactive Guide for LGBTQ+ People of Faith</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff6f7; --bg2:#fffdf8; --card:#ffffff; --ink:#33222a; --muted:#6f5560;
+  --pink:#e75480; --pink-deep:#c93a68; --pink-soft:#ffe3ec; --line:#f3ccd8;
+  --chip:#fff; --shadow:0 6px 22px rgba(160,60,95,.10);
+  --gold:#e9a13b; --mint:#3aa88f; --sky:#4a90c4; --lav:#8a6fc9;
+  --help-bg:#fff1f3; --help-line:#f0a8bb;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#211419; --bg2:#241a20; --card:#2e2029; --ink:#f7e9ee; --muted:#cdb2bd;
+    --pink:#f08bab; --pink-deep:#f5a3bd; --pink-soft:#472834; --line:#523544;
+    --chip:#2e2029; --shadow:0 6px 22px rgba(0,0,0,.35);
+    --help-bg:#3a212c; --help-line:#7a4457;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Nunito Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--pink-deep);font-weight:700}
+.rainbow{height:8px;background:linear-gradient(90deg,#e75480 0 16.6%,#f08a3c 16.6% 33.3%,#e9b93b 33.3% 50%,#3aa88f 50% 66.6%,#4a90c4 66.6% 83.3%,#8a6fc9 83.3% 100%)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 56px}
+.hero{padding:30px 4px 8px;text-align:center}
+.hero .straw{font-size:30px;line-height:1}
+h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(30px,7vw,44px);line-height:1.12;margin:10px 0 8px}
+.hero p.lede{margin:0 auto;max-width:540px;color:var(--muted);font-size:17px}
+.hero .from{margin-top:12px;font-size:14px;color:var(--muted)}
+.hero .from strong{color:var(--pink-deep)}
+.help{margin:22px 0 6px;background:var(--help-bg);border:1.5px solid var(--help-line);border-radius:16px;padding:16px 18px}
+.help h2{margin:0 0 6px;font-size:17px}
+.help p{margin:0 0 10px;font-size:15px}
+.help ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.help li{font-size:15px}
+.help .note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.searchbox{position:sticky;top:0;z-index:20;background:var(--bg);padding:16px 0 10px}
+.searchrow{display:flex;gap:8px}
+.searchwrap{flex:1;position:relative}
+.searchwrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;pointer-events:none}
+#search{width:100%;min-height:52px;padding:12px 44px 12px 42px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:17px;font-family:inherit;box-shadow:var(--shadow)}
+#search:focus{outline:none;border-color:var(--pink)}
+#clearBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:none;border-radius:50%;background:var(--pink-soft);color:var(--pink-deep);font-size:18px;cursor:pointer;display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 2px}
+.chip{min-height:40px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.count{font-size:14px;color:var(--muted);margin:12px 2px 4px}
+.popular{margin:6px 0 4px;font-size:14.5px;color:var(--muted)}
+.popular button{border:none;background:none;color:var(--pink-deep);font-weight:800;font-family:inherit;font-size:14.5px;cursor:pointer;padding:8px 4px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+.cards{display:grid;gap:12px;margin-top:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.card summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:10px;align-items:flex-start;min-height:52px}
+.card summary::-webkit-details-marker{display:none}
+.card .q{flex:1;font-weight:800;font-size:16.5px;line-height:1.35}
+.card .cat{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--pink-deep);background:var(--pink-soft);border-radius:999px;padding:3px 9px;margin-bottom:7px}
+.card .chev{color:var(--pink);font-size:20px;line-height:1.2;transition:transform .2s}
+.card details[open ] .chev,.card[open ] .chev{transform:rotate(180deg)}
+.answer{padding:0 18px 16px;font-size:15.5px}
+.answer p{margin:0 0 10px}
+.answer .verse{font-style:italic;color:var(--muted)}
+.copyrow{display:flex;gap:8px;align-items:center;padding:0 18px 16px}
+.copybtn{min-height:40px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--pink);background:transparent;color:var(--pink-deep);font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.copybtn:active{background:var(--pink-soft)}
+.copied{font-size:13.5px;color:var(--mint);font-weight:800}
+.empty{display:none;text-align:center;padding:36px 16px;color:var(--muted)}
+.empty .big{font-size:34px}
+.empty p{margin:6px 0}
+footer{margin-top:40px;border-top:1.5px solid var(--line);padding-top:22px;text-align:center;color:var(--muted);font-size:14.5px}
+footer .brand{font-family:"DM Serif Display",Georgia,serif;font-size:20px;color:var(--ink)}
+footer p{margin:6px 0}
+.prayer{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.prayer h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;margin:0 0 8px;font-size:22px}
+.prayer p{margin:0;font-size:15.5px;font-style:italic;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.card .chev{transition:none}}
+</style>
+</head>
+<body>
+<div class="rainbow" aria-hidden="true"></div>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="straw" aria-hidden="true">🍓</div>
+    <h1>You can be both.<br>Here are gentle answers.</h1>
+    <p class="lede">An interactive guide from <strong>Rainbow Besties Corner</strong> for LGBTQ+ people of faith — and the people who love them. Search a question, tap a topic, take your time. There is no rush and no judgment here.</p>
+    <p class="from">With love, <strong>Perla</strong> · Rainbow Besties Corner · <strong>@cutieperls</strong></p>
+  </header>
+
+  <section class="help" aria-labelledby="help-h">
+    <h2 id="help-h">💛 Need help right now?</h2>
+    <p>If you are hurting or in crisis, please reach out — you matter and you do not have to carry this alone:</p>
+    <ul>
+      <li><strong>988 Suicide &amp; Crisis Lifeline (US):</strong> call or text <a href="tel:988">988</a> — free, 24/7.</li>
+      <li><strong>The Trevor Project</strong> (LGBTQ+ youth): call <a href="tel:18664887386">1-866-488-7386</a>, text START to <a href="sms:678678">678-678</a>, or visit <a href="https://www.thetrevorproject.org" target="_blank" rel="noopener">thetrevorproject.org</a>.</li>
+      <li><strong>Trans Lifeline:</strong> call <a href="tel:18775658860">1-877-565-8860</a> (US) — run by trans people, for trans people.</li>
+    </ul>
+    <p class="note">This guide is a friend, not a professional. It is not a substitute for therapy, medical care, or pastoral counseling — please lean on real support when you need it.</p>
+  </section>
+
+  <div class="searchbox">
+    <div class="searchrow">
+      <div class="searchwrap">
+        <span aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="Search a question… try “coming out” or “shame”" aria-label="Search questions and answers" autocomplete="off" />
+        <button id="clearBtn" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+  </div>
+
+  <p class="popular">Popular right now:
+    <button data-q="can I be both">Can I be both?</button> ·
+    <button data-q="pray the gay away">Pray the gay away</button> ·
+    <button data-q="affirming church">Finding a church</button> ·
+    <button data-q="parents">Telling my parents</button>
+  </p>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="cards" id="cards"></div>
+
+  <div class="empty" id="empty">
+    <div class="big" aria-hidden="true">🍓</div>
+    <p><strong>No matches for that search — yet.</strong></p>
+    <p>Try a shorter word like “church,” “family,” “pray,” or “love.” Still stuck? Email your question to <a href="mailto:rainbowbesties703@gmail.com">rainbowbesties703@gmail.com</a> and it may become a future episode or guide entry.</p>
+  </div>
+
+  <section class="prayer" aria-labelledby="prayer-h">
+    <h2 id="prayer-h">A short prayer for the road</h2>
+    <p>“God, thank You for making me on purpose. Help me believe what You say about me — that I am loved, that I am not a mistake, and that I do not have to shrink to belong with You. Amen.”</p>
+  </section>
+
+  <footer>
+    <p class="brand">🌈 Rainbow Besties Corner 🍓</p>
+    <p>Hosted by Perla · Instagram &amp; TikTok: <strong>@cutieperls</strong></p>
+    <p>Questions, stories, or guest ideas: <a href="mailto:rainbowbesties703@gmail.com">rainbowbesties703@gmail.com</a></p>
+    <p>Come as you are, for real. You are loved — period.</p>
+  </footer>
+</div>
+
+<script>
+var CATEGORIES = ["All","Faith & Bible","Coming Out","Family","Church","Healing","Love & Dating","Sex & Body","Safety"];
+
+var QA = [
+/* ---------- Faith & Bible ---------- */
+{q:"Can I really be LGBTQ+ and Christian at the same time?",c:"Faith & Bible",k:"both gay christian queer identity saved",a:"Yes, bestie. Your faith and your identity are not enemies. Plenty of LGBTQ+ Christians pray, worship, serve, and love God deeply — being queer does not cancel any of that. You do not have to pick half of yourself to bring to God.",v:"“For God so loved the world…” — John 3:16. That includes you, all of you."},
+{q:"Does God love me as I am?",c:"Faith & Bible",k:"god love accepted beloved",a:"Yes. Not a future, fixed-up version of you — you, right now. God's love was never a reward for getting everything “right.” It is the starting point, and nobody gets to add conditions God did not add.",v:"“Nothing can separate us from the love of God.” — Romans 8:38–39"},
+{q:"Did God make a mistake when He made me?",c:"Faith & Bible",k:"mistake made fearfully wonderfully created purpose",a:"No. You are not a glitch or an accident. Many of us hold tight to the truth that we were made on purpose, with care. The parts of you that other people do not understand are not proof that God messed up.",v:"“I praise you because I am fearfully and wonderfully made.” — Psalm 139:14"},
+{q:"What about the verses people use against LGBTQ+ people?",c:"Faith & Bible",k:"clobber verses bible condemn sodom leviticus romans corinthians translation context",a:"Those handful of passages — sometimes called the “clobber verses” — are worth reading slowly and in context: what was happening in that culture, what the original words meant, and who the warning was actually for. Many Bible scholars and affirming Christians read them very differently than the way they get quoted at us. You are allowed to study, ask questions, and not panic over a verse someone throws at you in an argument."},
+{q:"Is being LGBTQ+ a sin?",c:"Faith & Bible",k:"sin gay lesbian bi trans wrong",a:"That is the question underneath almost every other question here, so take a breath. Affirming Christians believe who you are — and loving, honest, committed relationships — are not sins. What Scripture speaks against again and again is harm: exploitation, abuse, selfishness, and treating people as less than human. Many of us have landed here: love that is faithful and kind is not the enemy of faith."},
+{q:"Can I pray the gay away?",c:"Faith & Bible",k:"pray away change conversion ex-gay deliverance",a:"So many of us tried — hard, for years — and it did not change who we are. What it often did change was our mental health, and not for the better. Major medical and mental-health organizations warn against conversion efforts because they cause real harm. If praying has not “worked,” that is not because your faith is too small. You were never the problem prayer needed to fix."},
+{q:"Why didn't God answer my prayers to change?",c:"Faith & Bible",k:"unanswered prayer change fix broken begged",a:"You are not alone in asking this, and it is not because you did not pray right or believe enough. Many of us slowly came to a different thought: maybe God was not ignoring us — maybe there was nothing about who we are that needed changing. That shift hurts and heals at the same time. Give yourself grace for all of it."},
+{q:"What does the Bible actually say about love?",c:"Faith & Bible",k:"bible love greatest commandment neighbor",a:"When Jesus was asked what mattered most, He pointed to love — love God, love your neighbor as yourself. That is the center everything else hangs on. If an interpretation of Scripture ends with you hating yourself or shutting people out, it is fair to ask whether it is matching the heart of Jesus.",v:"“Love the Lord your God… and love your neighbor as yourself.” — Matthew 22:37–39"},
+{q:"I'm scared I'm going to hell. What do I do with that fear?",c:"Faith & Bible",k:"hell fear scared salvation damned anxiety",a:"That fear is heavy, and a lot of us carried it for years — you are not dramatic for feeling it. Fear-based faith keeps people obedient, but it rarely makes them whole. Many affirming believers rest in this: salvation rests on God's love and grace, not on you performing perfectly. If the fear gets loud or constant, talking with an affirming pastor or therapist can really help."},
+{q:"Does the Bible mention people like me in a good way?",c:"Faith & Bible",k:"bible eunuch ethiopian acts representation seen",a:"One story a lot of us love: in Acts 8, an Ethiopian eunuch — someone considered an outsider, kept at the edges of worship — asks, “What can stand in the way of my being baptized?” And the answer was basically: nothing. He was welcomed in, same day, no extra hoops. You are seen in Scripture more than you may have been told."},
+{q:"How do I pray when I feel far from God?",c:"Faith & Bible",k:"pray distant far dry honest prayer",a:"Start honest, not fancy. “God, I miss You.” “God, I'm angry.” “God, I don't even know if You're listening.” Those are real prayers — the Psalms are full of them. Short is fine. Silent is fine. God is not grading your wording.",v:"“The Lord is close to the brokenhearted.” — Psalm 34:18"},
+{q:"Can I still worship and serve in ministry?",c:"Faith & Bible",k:"worship sing serve ministry choir praise team gifts",a:"Your gifts did not expire when you came out. Singing, leading, serving, teaching — those callings are real, and affirming churches are glad to make room for them. If one church benches you, that says more about that church's rules than about your worth or your talent."},
+{q:"What if my beliefs are still changing?",c:"Faith & Bible",k:"deconstructing beliefs changing doubt questions evolving faith",a:"Then you are in good company. Growing faith asks questions — even Jesus' closest friends had doubts after walking with Him in person. Changing your mind about an interpretation is not the same as losing God. Go slow, stay curious, and let your faith be a living thing, not a test you can fail."},
+
+/* ---------- Coming Out ---------- */
+{q:"How do I know if it's the right time to come out?",c:"Coming Out",k:"when ready timing closet decide",a:"There is no deadline and no perfect moment — only your moment. Good signs you may be ready: you have at least one safe person, you are not depending on someone unsafe for housing or money, and keeping it in feels heavier than sharing it. Coming out is for you, not a performance for anyone else."},
+{q:"Do I have to come out to everybody at once?",c:"Coming Out",k:"everyone all at once one person step",a:"Nope. You can tell one trusted person first and take all the time you need. Lots of us came out in circles — closest people first, wider circles later, some people never. You get to choose who earns that part of your story, and when."},
+{q:"How do I come out to my Christian parents?",c:"Coming Out",k:"parents mom dad tell christian family",a:"Pick a calm moment, not a holiday dinner or an argument. Keep it simple and from the heart: who you are, that you are still you, and that you are telling them because you love and trust them. A letter or text is okay too — it lets them process before responding. And check the Safety section here first if you are not sure how they will react."},
+{q:"What if I come out and it goes badly?",c:"Coming Out",k:"bad reaction plan backup rejected kicked out",a:"Have a soft landing planned before you share: a friend who knows, a place you could stay, your important things where you can reach them. A bad first reaction is painful, but it is not always the final word — some parents come around with time and information. And if home stops feeling safe, the crisis resources at the top of this page are there for you, day or night."},
+{q:"I'm not out yet. Am I living a lie?",c:"Coming Out",k:"closet not out lying fake hiding shame",a:"No, love. Staying private while it is not safe — or while you are simply not ready — is not lying. It is protecting yourself, and that is wise, not shameful. Privacy is your right. You are fully yourself even on the days only you know it."},
+{q:"How do I come out at church or to my pastor?",c:"Coming Out",k:"pastor church leader youth group tell",a:"You do not owe your story to leadership, especially if sharing could cost you your place, your role, or your peace. If you do want to share, a private conversation with the most trusted person first is a gentle way in. Notice how they respond to LGBTQ+ people in general before you hand them something this personal."},
+{q:"What words can I actually use to come out?",c:"Coming Out",k:"script words say text letter example",a:"Try simple and true: “I love you and I trust you, so I want you to really know me. I'm [gay / bi / trans / pansexual], and I'm still the same me.” Or in a text: “This is hard to type, but you matter too much for me to hide it.” Short is strong. You do not need a speech — you need honesty and a safe person."},
+{q:"Can I be out to some people and not others?",c:"Coming Out",k:"selective some people work school private boundaries",a:"Absolutely. Lots of us are out with friends, private at work, and still figuring out family — all at the same time. That is not being fake; that is having boundaries. Your story belongs to you, and you decide who gets which chapters."},
+
+/* ---------- Family ---------- */
+{q:"My family says they love me but not my “lifestyle.” What does that mean for me?",c:"Family",k:"love the sinner hate sin lifestyle parents accept",a:"That phrase can sound loving and still land like rejection, because who you love and who you are are not hobbies you can set down. It is okay to grieve that their love comes with conditions right now. Some families grow past this line with time, conversations, and seeing you happy and whole. You are allowed to hope for that — and to protect your heart while you wait."},
+{q:"My parents rejected me. Will it always feel like this?",c:"Family",k:"rejected parents disowned grief kicked",a:"I am so sorry. That pain is real and it makes sense that it runs deep. It will not always feel this sharp — grief softens, and chosen family has a way of finding us. Many parents also soften over months and years, even when the beginning was awful. Both things can be true: it hurts now, and your story is not over."},
+{q:"How do I set boundaries with family who keep preaching at me?",c:"Family",k:"boundaries preaching sermons arguments holidays visits",a:"Boundaries are not punishment — they are how love stays possible. Try: “I love you, and I'm not debating who I am today. If it keeps coming up, I'll need to head out, but I'd love to stay and just be family.” Then gently follow through. You can love people and still limit how much access they get to your tender places."},
+{q:"What is chosen family?",c:"Family",k:"chosen family friends community belonging",a:"Chosen family is the people who choose you back — friends, mentors, partners, and community who show up like family should. For a lot of LGBTQ+ folks, chosen family is not a backup plan; it is a real, holy kind of love. Blood makes relatives. Love, loyalty, and showing up make family."},
+{q:"My family wants me to meet with a pastor or counselor to “talk through this.” Should I?",c:"Family",k:"pastor counselor meeting parents fix talk",a:"Ask one question first: is the goal understanding, or changing you? A conversation aimed at listening can be a good sign. A meeting designed to talk you out of who you are — especially anything that smells like conversion therapy — is not safe or fair, and you can say no. You are allowed to ask who it is, what it is for, and to bring a supportive person."},
+{q:"How can I support my LGBTQ+ child as a Christian parent?",c:"Family",k:"parent ally child support mom dad love kid",a:"Thank you for asking — that question itself is love. Start here: believe them, say “I love you” out loud and often, use their name and pronouns, and let them see you learning. You do not have to have every theological answer sorted to keep your child close. Kids remember who stayed.",v:"“Above all, love each other deeply.” — 1 Peter 4:8"},
+{q:"Family holidays are hard. How do I get through them?",c:"Family",k:"holidays christmas thanksgiving dinner hard relatives",a:"Plan your exits and your comforts ahead of time: drive yourself if you can, keep a supportive friend on text, take fresh-air breaks, and give yourself permission to leave early. You can also start small new traditions with chosen family — a Friendsgiving, a cozy night in. Protecting your peace at the holidays is not rude. It is wise."},
+
+/* ---------- Church ---------- */
+{q:"How do I find an affirming church?",c:"Church",k:"find affirming church welcoming near me search",a:"Look for churches that say it plainly on their website — “all are welcome” is nice, but check whether LGBTQ+ people can marry, lead, and serve there. Directories like Church Clarity and GayChurch.org can help you search by city. Visit once with zero pressure to commit; notice how your shoulders feel during the service. Peace is information."},
+{q:"What's the difference between “welcoming” and “affirming”?",c:"Church",k:"welcoming affirming difference all welcome policy",a:"Good question — they are not the same. Welcoming usually means you can attend. Affirming means you can belong fully: marry, lead, serve, and be blessed as you are. Ask a church directly where they stand before your heart gets attached. You deserve clarity, not fine print."},
+{q:"My church hurt me. Can I take a break from church?",c:"Church",k:"break hurt church hurt leave rest pause",a:"Yes. Rest is biblical, honestly. Stepping back to heal is not the same as walking away from God — plenty of us met God again in quiet places: a walk, a journal, one safe friend, a song in the car. Your faith can breathe outside a building for a season."},
+{q:"Should I leave my church?",c:"Church",k:"leave stay quit non-affirming decision",a:"Only you can decide that, and you do not have to decide it in one day. Some questions that help: Am I safe here? Can I be honest here? Is this place feeding my faith or my shame? Some people stay and quietly thrive; others leave and bloom. Both can be faithful choices — pray, take your time, and talk to people who love the real you."},
+{q:"Can I take communion?",c:"Church",k:"communion eucharist table worthy allowed",a:"In many affirming churches, the table is open — because it was Jesus who set it, and He was famous for eating with the people others pushed away. If a church's rules bar you, that is their policy, not God's verdict on you. You are not stealing anything by hungering for God."},
+{q:"I want to go back to church but I'm scared. Any advice?",c:"Church",k:"return scared nervous first time back anxiety",a:"Totally normal — be gentle with yourself. Try a small step: watch a service online first, visit an affirming church with a friend, sit near the back near an exit, and let yourself leave whenever you need. No explanations owed. One visit is just one visit. You are brave for even wanting to try."},
+{q:"How do I handle church people who quote verses at me?",c:"Church",k:"verses quoted argue debate respond people church",a:"You do not have to win a Bible debate to keep your peace. A calm line that works: “I know we read that differently. I've studied and prayed about this a lot, and I'm at peace with God.” Then you can change the subject or walk away. Your faith is not up for a vote."},
+
+/* ---------- Healing ---------- */
+{q:"What is religious trauma?",c:"Healing",k:"religious trauma hurt church ptsd spiritual abuse",a:"Religious trauma is the deep hurt that can come from fear-based teaching, rejection, or spiritual control — the kind that lives in your body as anxiety, shame, or panic around faith things. Naming it is not blaming God; it is telling the truth about what happened to you. And truth-telling is where healing starts."},
+{q:"How do I heal from religious trauma?",c:"Healing",k:"heal recover steps trauma therapy healing journey",a:"Slowly, and with support. Small steps that help many of us: name what happened without minimizing it, let yourself grieve the version of faith you lost, find even one safe person to be honest with, and consider a therapist who understands religious trauma. Healing is not linear — a hard day is not a failed journey. You are doing better than you think."},
+{q:"How do I let go of shame?",c:"Healing",k:"shame guilt dirty broken let go internalized homophobia",a:"Shame usually is not your own voice — it is a voice you were handed, sermon by sermon, comment by comment. Start noticing whose voice it is. Then practice answering it with what is true: “I am loved. I am not dirty. I am not broken.” It feels fake at first. Keep going. Truth repeated kindly becomes belief.",v:"“There is now no condemnation for those who are in Christ Jesus.” — Romans 8:1"},
+{q:"I feel guilty all the time. Is that from God?",c:"Healing",k:"guilt conscience convicted always bad feeling",a:"Constant, crushing guilt that never lets you rest is usually not how gentle conviction works. Conviction points to one thing and leads you somewhere kind. Shame just circles and calls you names. If guilt follows you everywhere — even about simply existing — that is a wound to heal, not a message to obey."},
+{q:"How do I forgive the church that hurt me?",c:"Healing",k:"forgive forgiveness hurt church pastor people",a:"Forgiveness, if it comes, is a slow gift you give yourself — not a debt you owe on someone else's schedule. It does not mean what happened was okay, and it does not require going back or trusting them again. Some people get there; some get to peaceful distance instead. Both count as healing. No rushing your own heart."},
+{q:"Is it okay to be angry at God?",c:"Healing",k:"angry god mad honest feelings",a:"Yes — and you would be in very biblical company. Job argued. The psalmists complained out loud. God can handle your honesty; what He seems to want is the real you, not a performance. Anger spoken to God is still a relationship. Lots of us found our way back to faith right through the anger, not around it."},
+{q:"Should I try therapy as a queer Christian?",c:"Healing",k:"therapy counselor mental health help affirming therapist",a:"Yes, if you can — therapy and faith are teammates, not rivals. Look for a therapist who is LGBTQ+-affirming and, if it matters to you, faith-friendly; directories like Psychology Today let you filter for both. Praying about your healing and booking the appointment can both be part of the same yes."},
+{q:"How do I rebuild my faith after it falls apart?",c:"Healing",k:"rebuild deconstruction reconstruct faith after",a:"Start smaller and truer than before. Keep what still rings true — maybe that is just “God is love” and one song that still makes you cry — and let the rest be a construction zone for a while. Many of us end up with a faith that is less about fear and more about love than the one we started with. Smaller is not weaker. Sometimes it is stronger."},
+
+/* ---------- Love & Dating ---------- */
+{q:"Is it okay to date as an LGBTQ+ Christian?",c:"Love & Dating",k:"dating relationship okay allowed partner girlfriend boyfriend",a:"Yes. Dating with honesty, kindness, and respect is a good and human thing. The same wisdom applies to us as to anyone: choose someone who is gentle with your heart, honest with their words, and kind about your faith. Your love story does not need an apology attached to it."},
+{q:"How do I date when I'm not out to everyone?",c:"Love & Dating",k:"dating not out closet partner secret",a:"Be honest with the person you are dating, early and kindly: where you are with being out, and what is realistic right now. Some people can walk with that for a season; some cannot, and that is information, not failure. What is not fair — to them or to you — is promising a timeline you do not actually have. Honesty keeps hearts safer."},
+{q:"What does a healthy queer relationship look like?",c:"Love & Dating",k:"healthy relationship green flags love respect",a:"It looks like respect you can feel: they listen, they apologize, they are honest, they celebrate you out loud, and you feel calmer — not smaller — around them. Faith-wise, a healthy partner does not mock your beliefs or make you hide them. Love should feel like a safe place, not a second closet."},
+{q:"Can I marry the person I love?",c:"Love & Dating",k:"marriage wedding marry spouse same-sex",a:"Many affirming Christians say yes — that a covenant of love, faithfulness, and care is a beautiful, God-honoring thing, whoever is standing at the altar. Affirming pastors and churches do celebrate these weddings. Your hope for marriage is not a lesser hope. It is a lovely one."},
+{q:"I'm single. Is something wrong with me?",c:"Love & Dating",k:"single alone whole waiting relationship status",a:"Nothing is wrong with you. Singleness is not a waiting room where your real life starts later — and even the Bible treats single life as a full, honorable calling, not a consolation prize. You are whole today: loved, purposed, and complete, with or without a plus-one.",v:"“For in Him we live and move and have our being.” — Acts 17:28"},
+{q:"How do I talk about faith with someone I'm dating?",c:"Love & Dating",k:"faith talk partner beliefs dating conversation",a:"Bring it up like you would anything that matters to you — early-ish, lightly, and honestly: “Church and my faith are a big part of my life — how is that for you?” You are not interviewing them; you are letting them know the real you. The right person will not flinch at the parts of you that are tender and true."},
+
+/* ---------- Sex & Body ---------- */
+{q:"Is masturbation a sin?",c:"Sex & Body",k:"masturbation sin solo pleasure self touch body private",a:"This is one so many of us were too scared to even ask out loud, so I'm proud of you for asking. The Bible doesn't actually name masturbation directly, even though a lot of us grew up hearing it talked about like it did. A lot of affirming Christians see it as a normal, private part of having a body — not something dirty or shameful by itself. What matters more is how you feel about it and whether it's kind to your heart and your life. You don't have to carry shame for being human."},
+{q:"Why do I feel guilty after masturbating?",c:"Sex & Body",k:"masturbation guilt guilty after shame purity feelings cry",a:"That heavy feeling after is so common, especially if you grew up in purity culture. A lot of times it's not guilt from God — it's old messages you were taught on repeat: that your body is a problem, that desire makes you dirty, that good Christians don't feel those things. If that was drilled into you for years, of course it still echoes. Try to be gentle with yourself in that moment. You are not gross, you are not broken, and a wave of shame doesn't mean you did something terrible."},
+{q:"Is my body bad or dirty because of desire?",c:"Sex & Body",k:"body shame dirty desire arousal feelings normal bad",a:"No, bestie. Having a body that feels desire is part of how you were made — it doesn't make you dirty. A lot of us were taught to be embarrassed by normal feelings, and that embarrassment can stick around long after we stop believing it. Your body is not the enemy of your faith. It's the home God gave you, and it deserves kindness, not shame."},
+{q:"Is pleasure from God?",c:"Sex & Body",k:"pleasure god gift joy body enjoy delight sex",a:"I really believe yes. God didn't have to make sunsets pretty or food taste good or hugs feel safe — but He did. Pleasure itself isn't the problem. Affirming Christians often say pleasure, when it's honest, kind, and respectful, can be a good gift, not something to be scared of. You don't have to enjoy being alive less to love God more.",v:"“God saw all that He had made, and it was very good.” — Genesis 1:31"},
+{q:"Is queer sex sinful?",c:"Sex & Body",k:"queer sex sinful gay lesbian same-sex sin intimate",a:"This is a big one, and I know it can feel scary to even type. A lot of affirming Christians don't believe queer sex in a loving, honest, consensual relationship is sinful just because it's queer. What Scripture pushes back on again and again is harm — using people, being unfaithful, not caring about the other person. Sex that is mutual, caring, and respectful is in a whole different category than that. You deserve to ask this without being shamed for it."},
+{q:"Is sex before marriage okay?",c:"Sex & Body",k:"sex before marriage premarital wait wedding okay sin",a:"Christians land in a lot of different places on this one, even affirming ones, so there's no one answer I can hand you. Some people choose to wait for marriage because of their faith and values, and that's a valid, personal choice. Others in committed, loving relationships don't see sex before marriage the same way they were taught growing up. What I will say is: don't let shame make this decision for you. Pray about it, think about what feels honest and respectful for you and a partner, and don't let anyone rush or pressure you either way."},
+{q:"What is purity culture, and why did it hurt so many of us?",c:"Sex & Body",k:"purity culture shame ring promise worth modesty hurt",a:"Purity culture is the teaching a lot of us got that tied our worth — especially for girls and queer kids — to how “pure” we stayed. It often came with a lot of fear and shame, and messages like your value drops if you “mess up.” The hard part is, it taught a lot of people to fear their own bodies instead of respecting them. If you're unlearning that now, you're not rebellious. You're healing. Your worth was never something you could lose like that.",v:"“You are precious and honored in My sight, and I love you.” — Isaiah 43:4"},
+{q:"How do I heal from sexual shame?",c:"Sex & Body",k:"sexual shame heal healing guilt purity body let go",a:"Slowly, love, and you don't have to rush it. A few gentle steps that help a lot of us: notice when it's shame talking and not your own voice, replace “I'm dirty” with the truth that you are loved and made on purpose, and talk to one safe person — a therapist who gets faith and sexuality can be such a help here. Healing doesn't mean you forget what you were taught overnight. It means the shame gets quieter and your own kind voice gets louder."},
+{q:"What about porn? Is watching it a sin?",c:"Sex & Body",k:"porn pornography watching sin habit addicted",a:"A lot of people wonder about this and feel too ashamed to ask, so thank you for asking honestly. Christians have different views here. Some things worth thinking about, without shame: is it affecting your real relationships, your focus, or how you see other people? Is it becoming something you turn to when you feel lonely or stressed and then feel worse after? If it's feeling heavy or out of control, that's not a reason to hate yourself — it's a sign to get support, set some boundaries that feel healthy for you, and talk to someone safe. You are more than a habit you're trying to change."},
+{q:"What does consent actually mean?",c:"Sex & Body",k:"consent boundaries yes no permission respect partner sex",a:"Consent just means a clear, freely given yes — not a maybe, not silence, not feeling too scared or guilty to say no. It can be taken back at any time, even in the middle of something, and a good partner will always respect that, no pouting, no pressure. This goes for everything: kissing, touching, sex, even sending pictures. If someone makes you feel bad for having a boundary, that tells you a lot about them, not about you."},
+{q:"How do I talk to my partner about sex and boundaries?",c:"Sex & Body",k:"talk partner communication boundaries sex wants needs nervous",a:"It can feel awkward at first, and that's normal — it doesn't mean you're doing it wrong. Try starting simple and honest outside of an intimate moment: “I like you, and I want us both to feel safe and respected, so can we talk about what we're okay with?” You can share what you're comfortable with, what you're not, and ask what they need too. A partner who cares about you will be glad you said something. Talking is not unromantic — it's how trust gets built."},
+{q:"What are safer sex basics I should know?",c:"Sex & Body",k:"safer sex safe protection sti std testing condoms health",a:"Good for you for wanting real info — that's caring for yourself and a partner, not something to be embarrassed about. Basics that health experts share: use protection like condoms or barriers to lower the risk of STIs, get tested regularly and encourage a partner to as well, and actually talk about testing and protection before, not after. If you're ever unsure, a doctor, clinic, or trusted sexual health site can give you clear, judgment-free info for your specific situation. Taking care of your health is wise and loving."},
+{q:"I'm scared to be intimate after everything I was taught. Is that normal?",c:"Sex & Body",k:"scared intimate fear sex anxiety taught shame partner",a:"Yes, so normal. If you spent years hearing that sex is dangerous, dirty, or something that would ruin you, it makes complete sense that your body and heart would feel nervous, even with someone you love and trust. That doesn't mean you're broken or bad at this. Go at a pace that feels safe, talk honestly with your partner, and give yourself lots of grace. For a lot of us, a faith-friendly, LGBTQ+-affirming therapist helped untangle the fear from the faith. You deserve gentleness here."},
+{q:"Does God still love me after the sexual choices I've made?",c:"Sex & Body",k:"god love after sex past choices forgiven shame regret",a:"Yes. Full stop. There is no version of your past that makes you unlovable to God. A lot of us were taught that sexual “mistakes” put us in a separate, damaged category, and that is just not true. You are not damaged goods. You are a whole person, loved right now, and your story is still being written with so much grace in it.",v:"“There is now no condemnation for those who are in Christ Jesus.” — Romans 8:1"},
+
+/* ---------- Safety ---------- */
+{q:"I'm not safe at home since coming out. What can I do?",c:"Safety",k:"unsafe home kicked out danger housing help emergency",a:"Your safety comes first — before anyone's feelings, including your family's. If you are in immediate danger, call 911. If home is becoming unsafe, reach out to the Trevor Project (1-866-488-7386) or call/text 988 — they can help you think through next steps and find local support. If you can, keep documents, medication, and a charged phone where you can reach them, and tell one trusted adult what is happening."},
+{q:"How do I make a safety plan before coming out?",c:"Safety",k:"safety plan before coming out prepare housing money",a:"A simple plan: one trusted person who already knows, a place you could stay for a few nights, copies or photos of important documents, a little money set aside if you can, and your phone charged. Planning is not expecting the worst — it is loving yourself in advance. Most people never need the plan. Having one helps you breathe."},
+{q:"Someone is threatening to out me. What should I do?",c:"Safety",k:"outed threatened blackmail privacy school work",a:"That is a violation, and it is not your fault. Save screenshots of threats. Tell a trusted adult, counselor, or administrator — at school, that can mean a counselor or a GSA advisor; at work, HR. In many places, threatening to out someone to harm them is treated as harassment. You deserve support, not silence, so please loop in someone safe."},
+{q:"I'm being bullied or harassed for being LGBTQ+. Where can I get help?",c:"Safety",k:"bullied bullying harassment school online help",a:"Tell someone — a counselor, teacher, manager, or trusted adult — and keep records of what happens, with dates. Online, use block and report tools without guilt; your peace is worth more than access to your page. If bullying is affecting your mental health, the crisis lines at the top of this page are for exactly this. You do not have to just “tough it out.”"},
+{q:"Is conversion therapy dangerous?",c:"Safety",k:"conversion therapy reparative ex-gay dangerous harm",a:"Yes. Every major American medical and mental-health association opposes conversion therapy because it does not work and is linked to depression, anxiety, and higher suicide risk — especially for young people. It is banned for minors in many states for exactly that reason. If someone is pressuring you toward it, you can refuse, and the helplines at the top of this page can support you."},
+{q:"What if I'm having thoughts of harming myself?",c:"Safety",k:"suicidal thoughts self harm crisis help hopeless",a:"Please reach out right now — call or text 988 (US) any time, or contact the Trevor Project at 1-866-488-7386 or by texting START to 678-678. Trans Lifeline is 1-877-565-8860. These feelings are a sign you need support, not a sign you are a burden. Stay with us. Text a friend, go where other people are, and let someone help you carry this tonight."}
+];
+
+var chipsEl = document.getElementById('chips');
+var cardsEl = document.getElementById('cards');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var searchEl = document.getElementById('search');
+var clearBtn = document.getElementById('clearBtn');
+var activeCat = 'All';
+
+CATEGORIES.forEach(function(cat){
+  var b = document.createElement('button');
+  b.className = 'chip'; b.textContent = cat;
+  b.setAttribute('aria-pressed', cat==='All' ? 'true' : 'false');
+  b.addEventListener('click', function(){
+    activeCat = cat;
+    Array.prototype.forEach.call(chipsEl.children, function(ch){
+      ch.setAttribute('aria-pressed', ch.textContent===cat ? 'true' : 'false');
+    });
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function render(){
+  var q = searchEl.value.trim().toLowerCase();
+  clearBtn.style.display = q ? 'block' : 'none';
+  var shown = 0;
+  cardsEl.innerHTML = '';
+  QA.forEach(function(item, idx){
+    if (activeCat !== 'All' && item.c !== activeCat) return;
+    var hay = (item.q + ' ' + item.a + ' ' + item.k + ' ' + item.c + ' ' + (item.v||'')).toLowerCase();
+    if (q && hay.indexOf(q) === -1) {
+      var words = q.split(/\s+/);
+      var ok = words.every(function(w){ return hay.indexOf(w) !== -1; });
+      if (!ok) return;
+    }
+    shown++;
+    var card = document.createElement('div');
+    card.className = 'card';
+    var det = document.createElement('details');
+    var sum = document.createElement('summary');
+    sum.innerHTML = '<span class="q"><span class="cat">' + esc(item.c) + '</span><br>' + esc(item.q) + '</span><span class="chev" aria-hidden="true">⌄</span>';
+    det.appendChild(sum);
+    var ans = document.createElement('div');
+    ans.className = 'answer';
+    var html = '<p>' + esc(item.a) + '</p>';
+    if (item.v) html += '<p class="verse">' + esc(item.v) + '</p>';
+    ans.innerHTML = html;
+    det.appendChild(ans);
+    var row = document.createElement('div');
+    row.className = 'copyrow';
+    var btn = document.createElement('button');
+    btn.className = 'copybtn'; btn.textContent = '📋 Copy answer';
+    var msg = document.createElement('span');
+    msg.className = 'copied';
+    btn.addEventListener('click', function(){
+      var text = item.q + '\n\n' + item.a + (item.v ? '\n' + item.v : '') + '\n\n— Rainbow Besties Corner (@cutieperls)';
+      function done(){ msg.textContent = 'Copied ✓'; setTimeout(function(){ msg.textContent=''; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){ msg.textContent = 'Copy not available here'; }
+        document.body.removeChild(ta);
+      }
+    });
+    row.appendChild(btn); row.appendChild(msg);
+    det.appendChild(row);
+    card.appendChild(det);
+    cardsEl.appendChild(card);
+  });
+  countEl.textContent = shown === QA.length
+    ? 'Showing all ' + shown + ' questions — tap one to open its answer 🍓'
+    : 'Showing ' + shown + ' of ' + QA.length + ' questions';
+  emptyEl.style.display = shown === 0 ? 'block' : 'none';
+}
+
+searchEl.addEventListener('input', render);
+clearBtn.addEventListener('click', function(){ searchEl.value=''; render(); searchEl.focus(); });
+Array.prototype.forEach.call(document.querySelectorAll('.popular button'), function(b){
+  b.addEventListener('click', function(){ searchEl.value = b.getAttribute('data-q'); render(); window.scrollTo({top: document.getElementById('cards').offsetTop - 130, behavior:'smooth'}); });
+});
+render();
+</script>
+</body>
+</html>
